@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Card Manager: Fully Offline</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      line-height: 1.65;
+      color: #111;
+      background: #f5f5f7;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; }
+    h2 { margin-top: 1.75rem; font-size: 1.2rem; }
+    a { color: #007aff; }
+    .meta { color: #666; font-size: 0.9rem; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #f5f5f7; background: #000; }
+      .card { background: #1c1c1e; box-shadow: none; }
+      .meta { color: #a1a1a6; }
+      a { color: #0a84ff; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p><a href="index.html">Card Manager Legal</a> &rsaquo; Privacy Policy</p>
+    <h1>Privacy Policy — Card Manager: Fully Offline</h1>
+    <p class="meta"><strong>Last Updated:</strong> 2026-12-16 · <strong>App ID:</strong> <code>app.offline.cardmanager</code> · <strong>Contact:</strong> <a href="mailto:supportcardmanager@gmail.com">supportcardmanager@gmail.com</a></p>
+
+    <h2>1. Overview &amp; "Fully Offline" Promise</h2>
+    <p>Card Manager: Fully Offline ("Card Manager", "the app") is a personal, offline card organizer built to keep all of your card information strictly under your control on your own phone.</p>
+    <ul>
+      <li><strong>No internet permission:</strong> The app does not declare or request the Android <code>INTERNET</code> or <code>ACCESS_NETWORK_STATE</code> permission.</li>
+      <li><strong>No developer servers:</strong> The developer operates no servers, cloud databases, user accounts, analytics, crash-reporting endpoints, or ad networks.</li>
+      <li><strong>Zero tracking:</strong> The app contains no ads, no third-party analytics SDKs, and no usage-reporting uploaders.</li>
+    </ul>
+
+    <h2>2. Information Stored Locally on Your Device</h2>
+    <p>Everything you enter into Card Manager stays solely in app-private storage on your phone:</p>
+    <ul>
+      <li><strong>Card Metadata:</strong> Card type (Debit/Credit), issuing bank name, card network, first 6 digits (BIN prefix), last 4 digits, expiry month and year, and optional billing cycle days (statement day and due day).</li>
+      <li><strong>Encrypted Card Secrets:</strong> Full card number and optional CVV (you may leave CVV blank or clear it at any time). Secrets are encrypted on-device with AES-256-GCM using a non-exportable key in Android Keystore (hardware/StrongBox-backed where available), accessible only while your phone is unlocked.</li>
+      <li><strong>Plan Status &amp; Preferences:</strong> Locally remembered entitlement state (Free, Plus, Unlimited) and UI state.</li>
+      <li><strong>Offline Crash Log:</strong> If a crash occurs, the last error trace (with digit sequences masked) is saved to app-private storage so you can choose to copy and share it with support. Nothing is sent automatically.</li>
+    </ul>
+
+    <h2>3. Encrypted Backups (.cardvault)</h2>
+    <p>When you export a backup, Card Manager encrypts your cards locally using PBKDF2-HMAC-SHA256 (600,000 iterations) and AES-256-GCM with a passphrase you choose (at least 12 characters). You save the file using Android's system file picker. Android cloud backup and device-to-device app data transfers (<code>allowBackup=false</code>) are disabled.</p>
+
+    <h2>4. In-App Purchases (Google Play Billing)</h2>
+    <p>Optional one-time, lifetime upgrades (Plus and Unlimited) are processed directly by Google Play through the Google Play Store app on your device (with Google's separate telemetry uploader excluded). Google Play handles checkout, billing, refunds, and purchase history under Google's own <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://play.google.com/intl/en_us/about/play-terms/">Terms of Service</a>. Card Manager never sees your checkout payment card, bank account, or UPI credentials.</p>
+
+    <h2>5. Device Security, Biometrics &amp; Rooted Devices</h2>
+    <ul>
+      <li><strong>App Lock &amp; CVV Prompt:</strong> Uses Android <code>BiometricPrompt</code> (fingerprint, face unlock, or device PIN/pattern/password). Biometric data never leaves Android's system security boundary. If device screen lock is removed, the app stays locked until a screen lock is configured again.</li>
+      <li><strong>Screenshots, Clipboard &amp; Overlays:</strong> Screenshots and Recents thumbnails are blocked (<code>FLAG_SECURE</code>), clipboard copies are marked sensitive and cleared after 60 seconds while the app stays running, and other apps' screen overlays are hidden on Android 12 and newer.</li>
+      <li><strong>Rooted Devices:</strong> On rooted or compromised phones, privileged malware can inspect runtime memory or app-private files. Do not store sensitive card details on rooted or untrusted devices.</li>
+    </ul>
+
+    <h2>6. How to Delete Your Data</h2>
+    <ul>
+      <li><strong>Single card:</strong> Open the card &rarr; tap <strong>Delete Card</strong> &rarr; confirm.</li>
+      <li><strong>All cards:</strong> Use <strong>Replace All</strong> in Backup &amp; Restore, clear app storage in Android Settings &rarr; Apps &rarr; Card Manager, or uninstall the app (which removes the private database and Keystore key).</li>
+      <li><strong>Backup files:</strong> Delete any <code>.cardvault</code> files you saved on your device or cloud drive.</li>
+      <li><strong>Google Play orders:</strong> Managed in your Google Account / Google Play order history.</li>
+    </ul>
+
+    <h2>7. Children's Privacy &amp; Global Users</h2>
+    <p>Card Manager is intended for adults organizing their own cards and is not directed at children. Because your card data stays on your device, no cross-border transfer of card data to developer servers occurs.</p>
+
+    <h2>8. Changes &amp; Contact</h2>
+    <p>Updates to this policy will be published here and bundled in app updates. Contact: <a href="mailto:supportcardmanager@gmail.com">supportcardmanager@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
