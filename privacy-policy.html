@@ -23,6 +23,7 @@
     }
     h1 { margin-top: 0; font-size: 1.75rem; }
     h2 { margin-top: 1.75rem; font-size: 1.2rem; }
+    h3 { margin-top: 1.25rem; font-size: 1.02rem; }
     a { color: #007aff; }
     .meta { color: #666; font-size: 0.9rem; }
     @media (prefers-color-scheme: dark) {
@@ -37,7 +38,7 @@
   <main class="card">
     <p><a href="index.html">Card Manager Legal</a> &rsaquo; Privacy Policy</p>
     <h1>Privacy Policy — Card Manager: Fully Offline</h1>
-    <p class="meta"><strong>Last Updated:</strong> 2026-12-16 · <strong>App ID:</strong> <code>app.offline.cardmanager</code> · <strong>Contact:</strong> <a href="mailto:supportcardmanager@gmail.com">supportcardmanager@gmail.com</a></p>
+    <p class="meta"><strong>Last Updated:</strong> 2026-12-18 · <strong>App ID:</strong> <code>app.offline.cardmanager</code> · <strong>Contact:</strong> <a href="mailto:supportcardmanager@gmail.com">supportcardmanager@gmail.com</a></p>
 
     <h2>1. Overview &amp; "Fully Offline" Promise</h2>
     <p>Card Manager: Fully Offline ("Card Manager", "the app") is a personal, offline card organizer built to keep all of your card information strictly under your control on your own phone.</p>
@@ -52,9 +53,18 @@
     <ul>
       <li><strong>Card Metadata:</strong> Card type (Debit/Credit), issuing bank name, card network, first 6 digits (BIN prefix), last 4 digits, expiry month and year, and optional billing cycle days (statement day and due day).</li>
       <li><strong>Encrypted Card Secrets:</strong> Full card number and optional CVV (you may leave CVV blank or clear it at any time). Secrets are encrypted on-device with AES-256-GCM using a non-exportable key in Android Keystore (hardware/StrongBox-backed where available), accessible only while your phone is unlocked.</li>
-      <li><strong>Plan Status &amp; Preferences:</strong> Locally remembered entitlement state (Free, Plus, Unlimited) and UI state.</li>
+      <li><strong>Plan Status &amp; Preferences:</strong> Locally cached entitlement state (Free, Plus, Unlimited) and UI state.</li>
       <li><strong>Offline Crash Log:</strong> If a crash occurs, the last error trace (with digit sequences masked) is saved to app-private storage so you can choose to copy and share it with support. Nothing is sent automatically.</li>
     </ul>
+
+    <h3>Tap to Fill (NFC)</h3>
+    <p>On phones with NFC, you can tap Add by Tapping and hold a contactless payment card against the phone. The app reads only the card number and expiry date, only while the Add by Tapping screen is open, and only on your phone. It uses Android's own NFC support with no third-party code. Nothing is sent anywhere, and cards never share their CVV over NFC. You can always type the details instead.</p>
+
+    <h3>Scan Card (Camera)</h3>
+    <p>On phones with a camera, Scan Card reads the card number and expiry date from the front of your card. The camera runs only while the Scan Card screen is open. Each picture is read on your phone by Google ML Kit text recognition, which is built into the app and downloads nothing, and is then discarded. Pictures are never saved, shown to anyone or sent anywhere. Android asks for camera permission only when you open Scan Card, and you can always type the details instead.</p>
+
+    <h3>App Updates</h3>
+    <p>Card Manager can ask the Google Play app on your phone whether a newer version is available. If you tap Update, Google Play downloads and installs it under Google's own terms. Card Manager itself still has no internet permission and shares nothing about you or your cards.</p>
 
     <h2>3. Encrypted Backups (.cardvault)</h2>
     <p>When you export a backup, Card Manager encrypts your cards locally using PBKDF2-HMAC-SHA256 (600,000 iterations) and AES-256-GCM with a passphrase you choose (at least 12 characters). You save the file using Android's system file picker. Android cloud backup and device-to-device app data transfers (<code>allowBackup=false</code>) are disabled.</p>
