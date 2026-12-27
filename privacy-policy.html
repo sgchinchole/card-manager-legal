@@ -38,52 +38,48 @@
   <main class="card">
     <p><a href="index.html">Card Manager Legal</a> &rsaquo; Privacy Policy</p>
     <h1>Privacy Policy — Card Manager: Fully Offline</h1>
-    <p class="meta"><strong>Last Updated:</strong> 2026-12-25 · <strong>App ID:</strong> <code>app.offline.cardmanager</code> · <strong>Contact:</strong> <a href="mailto:supportcardmanager@gmail.com">supportcardmanager@gmail.com</a></p>
+    <p class="meta"><strong>Last Updated:</strong> 2026-12-27 · <strong>App ID:</strong> <code>app.offline.cardmanager</code> · <strong>Contact:</strong> <a href="mailto:supportcardmanager@gmail.com">supportcardmanager@gmail.com</a></p>
 
     <h2>1. Overview &amp; "Fully Offline" Promise</h2>
     <p>Card Manager: Fully Offline ("Card Manager", "the app") is a personal, offline card organizer built to keep all of your card information strictly under your control on your own phone.</p>
     <ul>
       <li><strong>No internet permission:</strong> The app does not declare or request the Android <code>INTERNET</code> or <code>ACCESS_NETWORK_STATE</code> permission.</li>
-      <li><strong>No developer servers:</strong> The developer operates no servers, cloud databases, user accounts, analytics, crash-reporting endpoints, or ad networks.</li>
-      <li><strong>Zero tracking:</strong> The app contains no ads, no third-party analytics SDKs, and no usage-reporting uploaders.</li>
+      <li><strong>No developer servers:</strong> The developer operates no servers, cloud databases, user accounts, analytics, telemetry, or ad networks.</li>
+      <li><strong>Zero tracking:</strong> The app contains no ads, no third-party analytics SDKs, no remote crash-reporting endpoints, and no usage-reporting uploaders.</li>
     </ul>
 
     <h2>2. Information Stored Locally on Your Device</h2>
     <p>Everything you enter into Card Manager stays solely in app-private storage on your phone:</p>
     <ul>
-      <li><strong>Card Metadata:</strong> Card type (Debit/Credit), issuing bank name, card network, first 6 digits (BIN prefix), last 4 digits, expiry month and year, and optional billing cycle days (statement day and due day).</li>
-      <li><strong>Encrypted Card Secrets:</strong> Full card number and optional CVV (you may leave CVV blank or clear it at any time). Secrets are encrypted on-device with AES-256-GCM using a non-exportable key in Android Keystore (hardware/StrongBox-backed where available), accessible only while your phone is unlocked.</li>
-      <li><strong>Plan Status &amp; Preferences:</strong> Locally cached entitlement state (Free, Plus, Unlimited) and UI state.</li>
-      <li><strong>Offline Crash Log:</strong> If a crash occurs, the last error trace (with digit sequences masked) is saved to app-private storage so you can choose to copy and share it with support. Nothing is sent automatically.</li>
+      <li><strong>Card Metadata:</strong> Stored in an encrypted local SQLCipher AES-256 database, including nickname, card type (Debit/Credit), issuing bank name, card network, last 4 digits, expiry month and year, optional name on card, billing cycle days (statement day and due day), credit limit, amount spent, annual fee dates, fee waiver target, tags, notes, reward points, and lounge visits.</li>
+      <li><strong>Encrypted Card Secrets:</strong> Full card number and optional CVV (you may leave CVV blank or clear it at any time). Secrets are encrypted on-device with AES-256-GCM using non-exportable keys in Android Keystore (hardware TEE / StrongBox-backed where available), and the SQLCipher database key is likewise wrapped with Android Keystore.</li>
+      <li><strong>Plan Status &amp; Preferences:</strong> Locally cached entitlement state (Free, Plus, Unlimited), app settings, and optional failed unlock attempt timestamps (stored locally only when enabled in Settings).</li>
     </ul>
 
     <h3>Tap to Fill (NFC)</h3>
-    <p>On phones with NFC, you can tap Add by Tapping and hold a contactless payment card against the phone. The app reads only the card number, the expiry date and the card's own name for itself (which can show whether it is a debit or credit card, or the bank), only while the Add by Tapping screen is open, and only on your phone. It uses Android's own NFC support with no third-party code. Nothing is sent anywhere, and cards never share their CVV over NFC. You can always type the details instead.</p>
+    <p>On phones with NFC, you can tap <strong>Add with NFC</strong> and hold a contactless payment card against the phone. The app reads only the card number, the expiry date, and the card's own name for itself (which can show whether it is a debit or credit card, or the bank), only while the NFC screen is open, and only on your phone. It uses Android's own NFC support with no third-party code. Nothing is sent anywhere, and cards never share their CVV over NFC. You can always type the details instead.</p>
 
     <h3>Scan Card (Camera)</h3>
-    <p>On phones with a camera, Scan Card reads the card number and expiry date from your card, and the bank name and card type (debit or credit) when they are printed on it. The bank is matched against a list of banks built into the app. The camera runs only while the Scan Card screen is open. Each picture is read on your phone by Google ML Kit text recognition, which is built into the app and downloads nothing, and is then discarded. Pictures are never saved, shown to anyone or sent anywhere. Android asks for camera permission only when you open Scan Card, and you can always type the details instead.</p>
+    <p>On phones with a camera, <strong>Scan Card</strong> reads the card number and expiry date from your card, and the bank name and card type (debit or credit) when they are printed on it. The bank is matched against a list of banks built into the app. The camera runs only while the Scan Card screen is open. Each picture is read on your phone by Google ML Kit text recognition, which is built into the app and downloads nothing, and is then discarded. Pictures are never saved, shown to anyone, or sent anywhere. Android asks for camera permission only when you open Scan Card, and you can always type the details instead.</p>
 
-    <h3>App Updates</h3>
-    <p>Card Manager can ask the Google Play app on your phone whether a newer version is available. If you tap Update, Google Play downloads and installs it under Google's own terms. Card Manager itself still has no internet permission and shares nothing about you or your cards.</p>
-
-    <h2>3. Encrypted Backups (.cardvault)</h2>
-    <p>When you export a backup, Card Manager encrypts your cards locally using PBKDF2-HMAC-SHA256 (600,000 iterations) and AES-256-GCM with a passphrase you choose (at least 12 characters). You save the file using Android's system file picker. Android cloud backup and device-to-device app data transfers (<code>allowBackup=false</code>) are disabled.</p>
+    <h2>3. Encrypted Backups (.cvault)</h2>
+    <p>When you export a backup, Card Manager encrypts your cards locally into a <code>.cvault</code> file (default name <code>cardmanager_backup.cvault</code>) using PBKDF2-HMAC-SHA256 (120,000 iterations) and AES-256-GCM with a passphrase you choose (or an optional generated 12-word recovery phrase). You save backup files wherever you choose using Android's system file picker. Android cloud backup and device-to-device app data transfers (<code>allowBackup=false</code>) are disabled.</p>
 
     <h2>4. In-App Purchases (Google Play Billing)</h2>
     <p>Optional one-time, lifetime upgrades (Plus and Unlimited) are processed directly by Google Play through the Google Play Store app on your device (with Google's separate telemetry uploader excluded). Google Play handles checkout, billing, refunds, and purchase history under Google's own <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://play.google.com/intl/en_us/about/play-terms/">Terms of Service</a>. Card Manager never sees your checkout payment card, bank account, or UPI credentials.</p>
 
     <h2>5. Device Security, Biometrics &amp; Rooted Devices</h2>
     <ul>
-      <li><strong>App Lock &amp; CVV Prompt:</strong> Uses Android <code>BiometricPrompt</code> (fingerprint, face unlock, or device PIN/pattern/password). Biometric data never leaves Android's system security boundary. If device screen lock is removed, the app stays locked until a screen lock is configured again.</li>
-      <li><strong>Screenshots, Clipboard &amp; Overlays:</strong> Screenshots and Recents thumbnails are blocked (<code>FLAG_SECURE</code>), clipboard copies are marked sensitive and cleared after 60 seconds while the app stays running, and other apps' screen overlays are hidden on Android 12 and newer.</li>
+      <li><strong>App Lock &amp; Re-authentication:</strong> Supports PIN, pattern, or password (stored as a salted PBKDF2-HMAC-SHA256 hash) with optional Android <code>BiometricPrompt</code> unlock. Biometric data never leaves Android's system security boundary.</li>
+      <li><strong>Screenshots &amp; Clipboard:</strong> Screenshots and Recents thumbnails are blocked by default (<code>FLAG_SECURE</code>), and CVV/card number reveals stay protected while visible. If you explicitly turn screenshots on after authentication and the warning countdown, they automatically turn off again when closing the app. Clipboard copies are marked sensitive on Android 13+ and auto-cleared based on your chosen timer (15s, 30s, 60s, or Off).</li>
       <li><strong>Rooted Devices:</strong> On rooted or compromised phones, privileged malware can inspect runtime memory or app-private files. Do not store sensitive card details on rooted or untrusted devices.</li>
     </ul>
 
     <h2>6. How to Delete Your Data</h2>
     <ul>
-      <li><strong>Single card:</strong> Open the card &rarr; tap <strong>Delete Card</strong> &rarr; confirm.</li>
-      <li><strong>All cards:</strong> Use <strong>Replace All</strong> in Backup &amp; Restore, clear app storage in Android Settings &rarr; Apps &rarr; Card Manager, or uninstall the app (which removes the private database and Keystore key).</li>
-      <li><strong>Backup files:</strong> Delete any <code>.cardvault</code> files you saved on your device or cloud drive.</li>
+      <li><strong>Single card:</strong> Swipe left on a card &rarr; confirm <strong>Delete</strong>.</li>
+      <li><strong>All cards:</strong> Use <strong>Replace Everything</strong> in Backup &amp; Restore, clear app storage in Android Settings &rarr; Apps &rarr; Card Manager, or uninstall the app (which removes the private database and Keystore keys).</li>
+      <li><strong>Backup files:</strong> Delete any <code>.cvault</code> files you saved on your device or cloud drive.</li>
       <li><strong>Google Play orders:</strong> Managed in your Google Account / Google Play order history.</li>
     </ul>
 
